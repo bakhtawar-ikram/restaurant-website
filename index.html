@@ -9,10 +9,11 @@
 </head>
 <body>
 
-    <header>
-        <h1>The Golden Spoon</h1>
+    <!-- Header and Navigation -->
+    <header class="site-header">
+        <h1 class="logo">The Golden Spoon</h1>
 
-        <nav>
+        <nav class="main-nav">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#menu">Menu</a>
@@ -22,12 +23,14 @@
 
     <main>
 
+        <!-- Hero Section -->
         <section id="home">
             <h2>Welcome to The Golden Spoon</h2>
             <p>Enjoy delicious food made with fresh ingredients.</p>
-            <button>Explore Our Menu</button>
+            <a href="#menu" class="menu-button">Explore Our Menu</a>
         </section>
 
+        <!-- About Section -->
         <section id="about">
             <h2>About Our Restaurant</h2>
             <p>
@@ -37,19 +40,74 @@
             </p>
         </section>
 
-        <section id="menu">
-            <h2>Our Menu Highlights</h2>
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
 
-            <h3>Italian Pizza</h3>
-            <p>Freshly prepared pizza with delicious toppings.</p>
+            <h2>Our Special Menu</h2>
+            <p class="menu-intro">
+                Discover our delicious selection of freshly prepared dishes.
+            </p>
 
-            <h3>Classic Burger</h3>
-            <p>A juicy burger made with fresh ingredients.</p>
+            <div class="menu-grid">
 
-            <h3>Creamy Pasta</h3>
-            <p>Rich and creamy pasta with special seasoning.</p>
+                <article class="menu-card">
+                    <h3>Classic Beef Burger</h3>
+                    <p>
+                        Juicy beef patty with fresh lettuce,
+                        cheese and our special sauce.
+                    </p>
+                    <span class="price">Rs. 850</span>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Chicken Alfredo Pasta</h3>
+                    <p>
+                        Creamy Alfredo sauce with tender chicken
+                        and perfectly cooked pasta.
+                    </p>
+                    <span class="price">Rs. 1,200</span>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Margherita Pizza</h3>
+                    <p>
+                        Classic pizza topped with mozzarella
+                        cheese, fresh basil and tomato sauce.
+                    </p>
+                    <span class="price">Rs. 1,000</span>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Grilled Chicken Steak</h3>
+                    <p>
+                        Grilled chicken served with seasoned
+                        vegetables and delicious sauce.
+                    </p>
+                    <span class="price">Rs. 1,450</span>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Crispy Chicken Wrap</h3>
+                    <p>
+                        Crispy chicken wrapped with fresh
+                        vegetables and creamy dressing.
+                    </p>
+                    <span class="price">Rs. 650</span>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Chocolate Lava Cake</h3>
+                    <p>
+                        Rich chocolate cake with a warm,
+                        soft and gooey chocolate centre.
+                    </p>
+                    <span class="price">Rs. 550</span>
+                </article>
+
+            </div>
         </section>
 
+        <!-- Opening Hours Section -->
         <section id="hours">
             <h2>Opening Hours</h2>
             <p>Monday - Saturday: 10:00 AM - 10:00 PM</p>
@@ -58,6 +116,7 @@
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 The Golden Spoon. All rights reserved.</p>
         <p>Contact: info@goldenspoon.example</p>
