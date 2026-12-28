@@ -8,6 +8,7 @@ The Golden Spoon is a fictional restaurant website developed as part of the Logi
 - Restaurant introduction
 - Six menu items with prices
 - Opening hours section
+- Footer with fictional contact details and opening hours
 - Mobile-friendly layout
 
 ## Responsive Design
@@ -32,8 +33,14 @@ Grid manages the overall two-dimensional layout, while Flexbox manages the one-d
 - CSS Flexbox
 - Media Queries
 
-## Screenshot
-Mobile screenshot: `screenshots/mobile-360px.png`
+## Screenshots
+- Mobile: `screenshots/mobile-360px.png`
+- Desktop: `screenshots/desktop-final.png`
+
+## Future Improvements
+- Add an online reservation system.
+- Add online food ordering functionality.
+- Connect real contact details and restaurant information.
 
 ## Live Website
 https://bakhtawar-ikram.github.io/restaurant-website/
