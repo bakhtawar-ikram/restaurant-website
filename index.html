@@ -4,10 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Discover delicious food and a welcoming dining experience at The Golden Spoon restaurant.">
+
     <title>The Golden Spoon | Restaurant</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
+
 <body>
 
     <!-- Header and Navigation -->
@@ -18,22 +23,29 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#menu">Menu</a>
-            <a href="#hours">Opening Hours</a>
+            <a href="#hours">Hours</a>
         </nav>
     </header>
 
     <main>
 
         <!-- Hero Section -->
-        <section id="home">
+        <section id="home" class="hero-section">
             <h2>Welcome to The Golden Spoon</h2>
-            <p>Enjoy delicious food made with fresh ingredients.</p>
-            <a href="#menu" class="menu-button">Explore Our Menu</a>
+
+            <p>
+                Enjoy delicious food made with fresh ingredients.
+            </p>
+
+            <a href="#menu" class="menu-button">
+                Explore Our Menu
+            </a>
         </section>
 
         <!-- About Section -->
-        <section id="about">
+        <section id="about" class="about-section">
             <h2>About Our Restaurant</h2>
+
             <p>
                 The Golden Spoon is a fictional restaurant
                 offering fresh, delicious and quality food
@@ -44,63 +56,120 @@
         <!-- Menu Section -->
         <section id="menu" class="menu-section">
             <h2>Our Special Menu</h2>
+
             <p class="menu-intro">
                 Discover our delicious selection of freshly prepared dishes.
             </p>
 
+            <!-- Category Filter Buttons -->
+            <div
+                class="menu-filters"
+                role="group"
+                aria-label="Filter menu by category"
+            >
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="starters"
+                    aria-pressed="false"
+                >
+                    Starters
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="mains"
+                    aria-pressed="false"
+                >
+                    Mains
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="desserts"
+                    aria-pressed="false"
+                >
+                    Desserts
+                </button>
+            </div>
+
+            <!-- Menu Cards -->
             <div class="menu-grid">
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Classic Beef Burger</h3>
+
                     <p>
                         Juicy beef patty with fresh lettuce,
                         cheese and our special sauce.
                     </p>
+
                     <span class="price">Rs. 850</span>
                 </article>
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Chicken Alfredo Pasta</h3>
+
                     <p>
                         Creamy Alfredo sauce with tender chicken
                         and perfectly cooked pasta.
                     </p>
+
                     <span class="price">Rs. 1,200</span>
                 </article>
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Margherita Pizza</h3>
+
                     <p>
                         Classic pizza topped with mozzarella
                         cheese, fresh basil and tomato sauce.
                     </p>
+
                     <span class="price">Rs. 1,000</span>
                 </article>
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Grilled Chicken Steak</h3>
+
                     <p>
                         Grilled chicken served with seasoned
                         vegetables and delicious sauce.
                     </p>
+
                     <span class="price">Rs. 1,450</span>
                 </article>
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="starters">
                     <h3>Crispy Chicken Wrap</h3>
+
                     <p>
                         Crispy chicken wrapped with fresh
                         vegetables and creamy dressing.
                     </p>
+
                     <span class="price">Rs. 650</span>
                 </article>
 
-                <article class="menu-card">
+                <article class="menu-card" data-category="desserts">
                     <h3>Chocolate Lava Cake</h3>
+
                     <p>
                         Rich chocolate cake with a warm,
                         soft and gooey chocolate centre.
                     </p>
+
                     <span class="price">Rs. 550</span>
                 </article>
 
@@ -108,25 +177,29 @@
         </section>
 
         <!-- Opening Hours Section -->
-        <section id="hours">
+        <section id="hours" class="hours-section">
             <h2>Opening Hours</h2>
+
             <p>Monday - Saturday: 10:00 AM - 10:00 PM</p>
             <p>Sunday: 12:00 PM - 9:00 PM</p>
         </section>
 
     </main>
 
-    <!-- Professional Footer -->
-    <footer class="site-footer" aria-label="Contact information and opening hours">
+    <!-- Footer -->
+    <footer class="site-footer">
 
-        <h3>The Golden Spoon</h3>
+        <h2>The Golden Spoon</h2>
+
         <p>Fresh Food, Great Taste, Happy Moments.</p>
 
-        <h4>Contact Us</h4>
+        <h3>Contact Us</h3>
+
         <p>Email: info@goldenspoon.example</p>
         <p>Phone: +92 300 0000000 (Demo Number)</p>
 
-        <h4>Opening Hours</h4>
+        <h3>Opening Hours</h3>
+
         <p>Monday - Saturday: 10:00 AM - 10:00 PM</p>
         <p>Sunday: 12:00 PM - 9:00 PM</p>
 
