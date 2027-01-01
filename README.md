@@ -1,10 +1,9 @@
-
 # The Golden Spoon – Restaurant Website
 
 ## Project Overview
 The Golden Spoon is a fictional restaurant website developed as part of the LogicFast Front-End Web Development Internship.
 
-The project demonstrates responsive web design using HTML, CSS, CSS Grid, CSS Flexbox, and JavaScript.
+The project demonstrates responsive web design and interactive functionality using HTML5, CSS3, CSS Grid, CSS Flexbox, and JavaScript.
 
 ## Features
 - Responsive navigation
@@ -12,8 +11,11 @@ The project demonstrates responsive web design using HTML, CSS, CSS Grid, CSS Fl
 - Six menu items with prices
 - Interactive menu category filters
 - Active filter button highlighting
+- Table booking form
+- JavaScript form validation
+- Field-specific error messages
+- Booking confirmation message
 - Opening hours section
-- Footer with fictional contact details and opening hours
 - Mobile-friendly layout
 
 ## Responsive Design
@@ -29,19 +31,28 @@ Tested screen widths:
 - 1440px – Desktop
 
 ## Grid vs Flexbox
-- **CSS Grid:** Arranges menu cards into rows and columns. It is suitable for managing the overall two-dimensional menu layout.
-- **CSS Flexbox:** Arranges content inside individual menu cards vertically and keeps prices aligned at the bottom.
+- **CSS Grid:** Arranges menu cards into rows and columns.
+- **CSS Flexbox:** Arranges content inside individual menu cards vertically and keeps prices aligned.
 
 Grid manages the overall layout, while Flexbox manages the internal arrangement of each card.
 
 ## JavaScript Interactivity
+
+### Menu Category Filters
 - Added category filter buttons: All, Starters, Mains, and Desserts.
 - Used JavaScript to filter menu items without reloading the page.
 - Added an active state to highlight the selected filter button.
 - Used the `hidden` property to show and hide menu cards.
 - Updated the `aria-pressed` attribute for accessibility.
-- Kept JavaScript in a separate `js/main.js` file.
-- Tested all category filters on desktop and mobile screens.
+
+### Table Booking Form
+- Added fields for customer name, phone number, booking date, number of guests, and optional special note.
+- Used JavaScript to validate the form inputs.
+- Prevented past booking dates.
+- Restricted guest count to 1–12.
+- Displayed friendly, field-specific validation messages.
+- Displayed a booking confirmation message after successful submission.
+- No booking data is sent to a server.
 
 ## Technologies Used
 - HTML5
@@ -56,25 +67,31 @@ Grid manages the overall layout, while Flexbox manages the internal arrangement 
 restaurant-website/
 │
 ├── index.html
-│
 ├── css/
 │   └── style.css
-│
 ├── js/
 │   └── main.js
-│
-└── screenshots/
-    ├── mobile-360px.png
-    └── desktop-final.png
+├── screenshots/
+│   ├── task-6-mobile-screenshot.png
+│   ├── task-6-desktop-screenshot.png
+│   ├── day-7-error-state.png
+│   └── day-7-success-state.png
+└── README.md
 ```
 
 ## Screenshots
+
+### Day 6 – Responsive Website
 - Mobile: `screenshots/task-6-mobile-screenshot.png`
 - Desktop: `screenshots/task-6-desktop-screenshot.png`
 
+### Day 7 – Booking Form Validation
+- Error State: `screenshots/day-7-error-state.png` – Shows a field-specific validation error.
+- Success State: `screenshots/day-7-success-state.png` – Shows the booking confirmation after valid submission.
+
 ## Future Improvements
 - Add food images with descriptive alt text.
-- Add an online reservation system.
+- Add an online reservation system connected to a backend.
 - Add online food ordering functionality.
 - Connect real contact details and restaurant information.
 
