@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Discover delicious food and a welcoming dining experience at The Golden Spoon restaurant.">
+    <meta name="description" content="Discover delicious food and book a table at The Golden Spoon restaurant.">
 
     <title>The Golden Spoon | Restaurant</title>
 
@@ -23,6 +23,7 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#menu">Menu</a>
+            <a href="#booking">Book a Table</a>
             <a href="#hours">Hours</a>
         </nav>
     </header>
@@ -109,71 +110,196 @@
 
                 <article class="menu-card" data-category="mains">
                     <h3>Classic Beef Burger</h3>
-
                     <p>
                         Juicy beef patty with fresh lettuce,
                         cheese and our special sauce.
                     </p>
-
                     <span class="price">Rs. 850</span>
                 </article>
 
                 <article class="menu-card" data-category="mains">
                     <h3>Chicken Alfredo Pasta</h3>
-
                     <p>
                         Creamy Alfredo sauce with tender chicken
                         and perfectly cooked pasta.
                     </p>
-
                     <span class="price">Rs. 1,200</span>
                 </article>
 
                 <article class="menu-card" data-category="mains">
                     <h3>Margherita Pizza</h3>
-
                     <p>
                         Classic pizza topped with mozzarella
                         cheese, fresh basil and tomato sauce.
                     </p>
-
                     <span class="price">Rs. 1,000</span>
                 </article>
 
                 <article class="menu-card" data-category="mains">
                     <h3>Grilled Chicken Steak</h3>
-
                     <p>
                         Grilled chicken served with seasoned
                         vegetables and delicious sauce.
                     </p>
-
                     <span class="price">Rs. 1,450</span>
                 </article>
 
                 <article class="menu-card" data-category="starters">
                     <h3>Crispy Chicken Wrap</h3>
-
                     <p>
                         Crispy chicken wrapped with fresh
                         vegetables and creamy dressing.
                     </p>
-
                     <span class="price">Rs. 650</span>
                 </article>
 
                 <article class="menu-card" data-category="desserts">
                     <h3>Chocolate Lava Cake</h3>
-
                     <p>
                         Rich chocolate cake with a warm,
                         soft and gooey chocolate centre.
                     </p>
-
                     <span class="price">Rs. 550</span>
                 </article>
 
             </div>
+        </section>
+
+        <!-- Table Booking Section -->
+        <section id="booking" class="booking-section">
+
+            <div class="booking-container">
+
+                <h2>Book a Table</h2>
+
+                <p class="booking-intro">
+                    Reserve your table by filling out the form below.
+                    We look forward to welcoming you!
+                </p>
+
+                <form id="booking-form" novalidate>
+
+                    <!-- Customer Name -->
+                    <div class="form-group">
+                        <label for="customer-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                            aria-describedby="name-error"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="name-error"
+                        ></small>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="customer-phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            name="phone"
+                            placeholder="03XXXXXXXXX"
+                            autocomplete="tel"
+                            required
+                            aria-describedby="phone-error"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="phone-error"
+                        ></small>
+                    </div>
+
+                    <!-- Booking Date -->
+                    <div class="form-group">
+                        <label for="booking-date">
+                            Booking Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="booking-date"
+                            name="date"
+                            required
+                            aria-describedby="date-error"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="date-error"
+                        ></small>
+                    </div>
+
+                    <!-- Number of Guests -->
+                    <div class="form-group">
+                        <label for="guest-count">
+                            Number of Guests
+                        </label>
+
+                        <input
+                            type="number"
+                            id="guest-count"
+                            name="guests"
+                            placeholder="Enter 1 to 12 guests"
+                            min="1"
+                            max="12"
+                            step="1"
+                            required
+                            aria-describedby="guests-error"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="guests-error"
+                        ></small>
+                    </div>
+
+                    <!-- Optional Note -->
+                    <div class="form-group">
+                        <label for="special-note">
+                            Special Note (Optional)
+                        </label>
+
+                        <textarea
+                            id="special-note"
+                            name="note"
+                            rows="4"
+                            placeholder="Any special requests?"
+                        ></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="booking-btn">
+                        Confirm Booking
+                    </button>
+
+                    <!-- Booking Confirmation -->
+                    <div
+                        id="booking-success"
+                        class="booking-success"
+                        role="status"
+                        aria-live="polite"
+                        tabindex="-1"
+                        hidden
+                    ></div>
+
+                </form>
+
+            </div>
+
         </section>
 
         <!-- Opening Hours Section -->
@@ -204,7 +330,7 @@
         <p>Sunday: 12:00 PM - 9:00 PM</p>
 
         <p class="copyright">
-            &copy; 2026 The Golden Spoon. All rights reserved.
+            &copy; 2027 The Golden Spoon. All rights reserved.
         </p>
 
     </footer>
