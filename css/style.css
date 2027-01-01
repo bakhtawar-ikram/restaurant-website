@@ -1,7 +1,7 @@
 
 /* =================================
    THE GOLDEN SPOON
-   DAY 6 - INTERACTIVE MENU FILTER
+   DAY 7 - TABLE BOOKING FORM
    RESPONSIVE MOBILE-FIRST DESIGN
 ================================= */
 
@@ -13,6 +13,8 @@
     --white-color: #FFFFFF;
     --text-muted: #536273;
     --border-color: #E7DFD5;
+    --error-color: #B42318;
+    --success-color: #176B45;
 
     --font-family: Arial, sans-serif;
 
@@ -188,16 +190,13 @@ section {
 .filter-btn {
     background-color: var(--neutral-color);
     color: var(--primary-color);
-
     border: 2px solid var(--primary-color);
     border-radius: 25px;
-
     padding: 10px 18px;
 
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
-
     cursor: pointer;
 
     transition:
@@ -221,7 +220,6 @@ section {
 /* 10. MENU GRID */
 .menu-grid {
     width: 100%;
-
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
@@ -253,7 +251,6 @@ section {
     box-shadow: 0 8px 20px rgba(36, 59, 83, 0.10);
 }
 
-/* Hide filtered cards */
 .menu-card[hidden] {
     display: none;
 }
@@ -269,7 +266,7 @@ section {
     margin-bottom: 20px;
 }
 
-/* PRICE AT THE BOTTOM */
+/* MENU PRICE */
 .price {
     width: 100%;
     margin-top: auto;
@@ -282,12 +279,170 @@ section {
     border-top: 2px solid var(--accent-color);
 }
 
-/* 12. OPENING HOURS */
+/* 12. BOOKING SECTION */
+.booking-section {
+    background-color: var(--neutral-color);
+    text-align: center;
+}
+
+.booking-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(36, 59, 83, 0.07);
+}
+
+.booking-container h2 {
+    color: var(--primary-color);
+}
+
+.booking-intro {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* 13. FORM FIELDS */
+#booking-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #B9C3CD;
+    border-radius: 6px;
+
+    background-color: var(--white-color);
+    color: var(--primary-color);
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: var(--primary-color);
+}
+
+.form-group input[aria-invalid="true"] {
+    border-color: var(--error-color);
+}
+
+/* 14. ERROR MESSAGES */
+.error-message {
+    display: block;
+    min-height: 0;
+    margin-top: 5px;
+
+    color: var(--error-color);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+/* 15. BOOKING BUTTON */
+.booking-btn {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    background-color: var(--primary-color);
+    color: var(--white-color);
+
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.booking-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+.booking-btn:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* 16. SUCCESS MESSAGE */
+.booking-success {
+    margin-top: 22px;
+    padding: 18px;
+
+    background-color: #EAF6EF;
+    color: var(--success-color);
+
+    border: 1px solid #A8D5B9;
+    border-radius: 8px;
+
+    text-align: left;
+}
+
+.booking-success h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.booking-success p {
+    margin-bottom: 7px;
+}
+
+.booking-success p:last-child {
+    margin-bottom: 0;
+}
+
+.booking-success[hidden] {
+    display: none;
+}
+
+/* 17. OPENING HOURS */
 .hours-section {
     text-align: center;
 }
 
-/* 13. FOOTER */
+/* 18. FOOTER */
 .site-footer {
     width: 100%;
     background-color: var(--primary-color);
@@ -321,8 +476,7 @@ section {
 }
 
 /* =================================
-   BREAKPOINT 1: TABLET
-   600px AND ABOVE
+   TABLET: 600px AND ABOVE
 ================================= */
 @media (min-width: 600px) {
 
@@ -354,11 +508,14 @@ section {
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .booking-container {
+        padding: 35px;
+    }
 }
 
 /* =================================
-   BREAKPOINT 2: DESKTOP
-   900px AND ABOVE
+   DESKTOP: 900px AND ABOVE
 ================================= */
 @media (min-width: 900px) {
 
@@ -381,11 +538,11 @@ section {
     .main-nav {
         width: auto;
         justify-content: flex-end;
-        gap: 24px;
+        gap: 20px;
     }
 
     .main-nav a {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .hero-section {
@@ -411,6 +568,10 @@ section {
     .menu-card h3 {
         font-size: 21px;
     }
+
+    .booking-container {
+        padding: 40px;
+    }
 }
 
 /* =================================
@@ -425,6 +586,10 @@ section {
     .filter-btn {
         padding: 9px 10px;
         font-size: 13px;
+    }
+
+    .booking-container {
+        padding: 20px 15px;
     }
 }
 
