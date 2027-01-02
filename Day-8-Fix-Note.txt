@@ -1,0 +1,23 @@
+# Day 8 – Five Specific Fixes
+
+**1. Skip to Main Content**
+- Fix: Added a skip link to the main content.
+- Why it matters: Helps keyboard users navigate the website faster.
+
+**2. Visible Keyboard Focus**
+- Fix: Added visible focus outlines and navigation borders.
+- Why it matters: Helps users identify selected links, buttons, and form fields.
+
+**3. Screen Reader Support**
+- Fix: Added ARIA live announcements for menu filters and booking messages.
+- Why it matters: Helps screen reader users receive important updates.
+
+**4. Form Validation**
+- Fix: Improved field-specific error messages and keyboard focus on invalid fields.
+- Why it matters: Helps users understand and correct form errors.
+
+**5. Page Metadata and Reduced Motion**
+- Fix: Added a descriptive page title, meta description, and reduced-motion support.
+- Why it matters: Improves page information for search engines and accessibility for users who prefer less animation.
+
+**Image Performance:** No images are currently used on the website, so image compression was not applicable.
