@@ -1,29 +1,44 @@
 
 // =================================
+// THE GOLDEN SPOON
+// DAY 8 - ACCESSIBILITY & PERFORMANCE
+// =================================
+
+
+// =================================
 // 1. INTERACTIVE MENU FILTER
 // =================================
 
-// Select filter buttons and menu cards
 const filterButtons = document.querySelectorAll(".filter-btn");
 const menuCards = document.querySelectorAll(".menu-card");
+const menuStatus = document.querySelector("#menu-status");
 
-// Add click event to each filter button
 filterButtons.forEach((button) => {
+
     button.addEventListener("click", () => {
 
         const selectedCategory = button.dataset.filter;
+        let visibleCount = 0;
 
         // Show matching menu cards
         menuCards.forEach((card) => {
+
             const cardCategory = card.dataset.category;
 
-            card.hidden =
-                selectedCategory !== "all" &&
-                selectedCategory !== cardCategory;
+            const shouldShow =
+                selectedCategory === "all" ||
+                selectedCategory === cardCategory;
+
+            card.hidden = !shouldShow;
+
+            if (shouldShow) {
+                visibleCount++;
+            }
         });
 
-        // Update active button
+        // Update active filter button
         filterButtons.forEach((filterButton) => {
+
             const isActive = filterButton === button;
 
             filterButton.classList.toggle("active", isActive);
@@ -34,15 +49,27 @@ filterButtons.forEach((button) => {
             );
         });
 
+        // Announce results for screen-reader users
+        if (menuStatus) {
+
+            const categoryName =
+                selectedCategory === "all"
+                    ? "all categories"
+                    : selectedCategory;
+
+            menuStatus.textContent =
+                `Showing ${visibleCount} menu item(s) in ${categoryName}.`;
+        }
+
     });
+
 });
 
 
 // =================================
-// 2. TABLE BOOKING FORM
+// 2. TABLE BOOKING FORM ELEMENTS
 // =================================
 
-// Select form elements
 const bookingForm = document.querySelector("#booking-form");
 
 const nameInput = document.querySelector("#customer-name");
@@ -59,6 +86,7 @@ const successMessage = document.querySelector("#booking-success");
 // =================================
 
 function getTodayDate() {
+
     const today = new Date();
 
     const year = today.getFullYear();
@@ -73,17 +101,30 @@ dateInput.min = getTodayDate();
 
 
 // =================================
-// 4. ERROR MESSAGE FUNCTION
+// 4. ERROR MESSAGE IDs
+// =================================
+
+const errorIds = {
+    "customer-name": "name-error",
+    "customer-phone": "phone-error",
+    "booking-date": "date-error",
+    "guest-count": "guests-error"
+};
+
+
+// =================================
+// 5. SHOW ERROR MESSAGE
 // =================================
 
 function showError(input, message) {
 
     const errorElement = document.querySelector(
-        `#${input.id === "customer-name" ? "name" :
-        input.id === "customer-phone" ? "phone" :
-        input.id === "booking-date" ? "date" :
-        "guests"}-error`
+        `#${errorIds[input.id]}`
     );
+
+    if (!errorElement) {
+        return;
+    }
 
     errorElement.textContent = message;
 
@@ -92,21 +133,18 @@ function showError(input, message) {
 
 
 // =================================
-// 5. CLEAR ERROR FUNCTION
+// 6. CLEAR ERROR MESSAGE
 // =================================
 
 function clearError(input) {
 
-    const errorId = {
-        "customer-name": "name-error",
-        "customer-phone": "phone-error",
-        "booking-date": "date-error",
-        "guest-count": "guests-error"
-    };
-
     const errorElement = document.querySelector(
-        `#${errorId[input.id]}`
+        `#${errorIds[input.id]}`
     );
+
+    if (!errorElement) {
+        return;
+    }
 
     errorElement.textContent = "";
 
@@ -115,7 +153,7 @@ function clearError(input) {
 
 
 // =================================
-// 6. VALIDATE BOOKING FORM
+// 7. VALIDATE BOOKING FORM
 // =================================
 
 function validateBookingForm() {
@@ -127,18 +165,25 @@ function validateBookingForm() {
 
     if (customerName === "") {
 
-        showError(nameInput, "Please enter your full name.");
+        showError(
+            nameInput,
+            "Please enter your full name."
+        );
+
         isValid = false;
 
     } else if (customerName.length < 2) {
 
-        showError(nameInput, "Please enter a name with at least 2 characters.");
+        showError(
+            nameInput,
+            "Please enter a name with at least 2 characters."
+        );
+
         isValid = false;
 
     } else {
 
         clearError(nameInput);
-
     }
 
 
@@ -151,7 +196,11 @@ function validateBookingForm() {
 
     if (phoneNumber === "") {
 
-        showError(phoneInput, "Please enter your phone number.");
+        showError(
+            phoneInput,
+            "Please enter your phone number."
+        );
+
         isValid = false;
 
     } else if (
@@ -170,7 +219,6 @@ function validateBookingForm() {
     } else {
 
         clearError(phoneInput);
-
     }
 
 
@@ -179,7 +227,11 @@ function validateBookingForm() {
 
     if (bookingDate === "") {
 
-        showError(dateInput, "Please select a booking date.");
+        showError(
+            dateInput,
+            "Please select a booking date."
+        );
+
         isValid = false;
 
     } else if (bookingDate < getTodayDate()) {
@@ -194,7 +246,6 @@ function validateBookingForm() {
     } else {
 
         clearError(dateInput);
-
     }
 
 
@@ -226,7 +277,6 @@ function validateBookingForm() {
     } else {
 
         clearError(guestsInput);
-
     }
 
     return isValid;
@@ -234,22 +284,25 @@ function validateBookingForm() {
 
 
 // =================================
-// 7. CLEAR ERRORS WHILE TYPING
+// 8. CLEAR ERRORS WHILE TYPING
 // =================================
 
 [nameInput, phoneInput, dateInput, guestsInput].forEach((input) => {
 
     input.addEventListener("input", () => {
+
         clearError(input);
 
+        // Hide old confirmation when user edits the form
         successMessage.hidden = true;
+
     });
 
 });
 
 
 // =================================
-// 8. HANDLE BOOKING SUBMISSION
+// 9. HANDLE BOOKING SUBMISSION
 // =================================
 
 bookingForm.addEventListener("submit", (event) => {
@@ -260,13 +313,14 @@ bookingForm.addEventListener("submit", (event) => {
     // Hide previous confirmation
     successMessage.hidden = true;
 
-    // Check all form fields
+    // Validate all required fields
     if (!validateBookingForm()) {
 
         const firstInvalidField = bookingForm.querySelector(
             '[aria-invalid="true"]'
         );
 
+        // Move keyboard focus to first invalid field
         if (firstInvalidField) {
             firstInvalidField.focus();
         }
@@ -295,6 +349,7 @@ bookingForm.addEventListener("submit", (event) => {
 
     // Create confirmation heading
     const heading = document.createElement("h3");
+
     heading.textContent = "Booking Confirmation";
 
 
@@ -305,18 +360,21 @@ bookingForm.addEventListener("submit", (event) => {
         `Thank you, ${customerName}! Your table booking request is confirmed for ${guestCount} guest(s) on ${formattedDate}.`;
 
 
+    // Create phone details
     const phoneText = document.createElement("p");
 
     phoneText.textContent = `Phone: ${phoneNumber}`;
 
 
-    // Add optional note only if provided
+    // Add confirmation content safely
     successMessage.replaceChildren(
         heading,
         confirmationText,
         phoneText
     );
 
+
+    // Add optional note only if provided
     if (specialNote !== "") {
 
         const noteText = document.createElement("p");
@@ -330,7 +388,9 @@ bookingForm.addEventListener("submit", (event) => {
     // Show confirmation message
     successMessage.hidden = false;
 
+    // Move focus to confirmation for keyboard users
     successMessage.focus();
+
 
     // Reset form after successful booking
     bookingForm.reset();
