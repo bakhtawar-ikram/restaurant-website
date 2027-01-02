@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Discover delicious food and book a table at The Golden Spoon restaurant.">
+    <meta name="description" content="Discover delicious food, explore the menu, and book a table at The Golden Spoon restaurant.">
 
+    <meta name="theme-color" content="#243B53">
     <title>The Golden Spoon | Restaurant</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -15,7 +16,8 @@
 
 <body>
 
-    <!-- Header and Navigation -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="site-header">
         <h1 class="logo">The Golden Spoon</h1>
 
@@ -28,25 +30,17 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
 
-        <!-- Hero Section -->
         <section id="home" class="hero-section">
             <h2>Welcome to The Golden Spoon</h2>
+            <p>Enjoy delicious food made with fresh ingredients.</p>
 
-            <p>
-                Enjoy delicious food made with fresh ingredients.
-            </p>
-
-            <a href="#menu" class="menu-button">
-                Explore Our Menu
-            </a>
+            <a href="#menu" class="menu-button">Explore Our Menu</a>
         </section>
 
-        <!-- About Section -->
         <section id="about" class="about-section">
             <h2>About Our Restaurant</h2>
-
             <p>
                 The Golden Spoon is a fictional restaurant
                 offering fresh, delicious and quality food
@@ -54,7 +48,6 @@
             </p>
         </section>
 
-        <!-- Menu Section -->
         <section id="menu" class="menu-section">
             <h2>Our Special Menu</h2>
 
@@ -62,7 +55,6 @@
                 Discover our delicious selection of freshly prepared dishes.
             </p>
 
-            <!-- Category Filter Buttons -->
             <div
                 class="menu-filters"
                 role="group"
@@ -105,7 +97,16 @@
                 </button>
             </div>
 
-            <!-- Menu Cards -->
+            <p
+                id="menu-status"
+                class="sr-only"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Showing all 6 menu items.
+            </p>
+
             <div class="menu-grid">
 
                 <article class="menu-card" data-category="mains">
@@ -165,7 +166,6 @@
             </div>
         </section>
 
-        <!-- Table Booking Section -->
         <section id="booking" class="booking-section">
 
             <div class="booking-container">
@@ -179,11 +179,8 @@
 
                 <form id="booking-form" novalidate>
 
-                    <!-- Customer Name -->
                     <div class="form-group">
-                        <label for="customer-name">
-                            Full Name
-                        </label>
+                        <label for="customer-name">Full Name</label>
 
                         <input
                             type="text"
@@ -201,11 +198,8 @@
                         ></small>
                     </div>
 
-                    <!-- Phone Number -->
                     <div class="form-group">
-                        <label for="customer-phone">
-                            Phone Number
-                        </label>
+                        <label for="customer-phone">Phone Number</label>
 
                         <input
                             type="tel"
@@ -223,11 +217,8 @@
                         ></small>
                     </div>
 
-                    <!-- Booking Date -->
                     <div class="form-group">
-                        <label for="booking-date">
-                            Booking Date
-                        </label>
+                        <label for="booking-date">Booking Date</label>
 
                         <input
                             type="date"
@@ -243,11 +234,8 @@
                         ></small>
                     </div>
 
-                    <!-- Number of Guests -->
                     <div class="form-group">
-                        <label for="guest-count">
-                            Number of Guests
-                        </label>
+                        <label for="guest-count">Number of Guests</label>
 
                         <input
                             type="number"
@@ -267,7 +255,6 @@
                         ></small>
                     </div>
 
-                    <!-- Optional Note -->
                     <div class="form-group">
                         <label for="special-note">
                             Special Note (Optional)
@@ -281,17 +268,16 @@
                         ></textarea>
                     </div>
 
-                    <!-- Submit Button -->
                     <button type="submit" class="booking-btn">
                         Confirm Booking
                     </button>
 
-                    <!-- Booking Confirmation -->
                     <div
                         id="booking-success"
                         class="booking-success"
                         role="status"
                         aria-live="polite"
+                        aria-atomic="true"
                         tabindex="-1"
                         hidden
                     ></div>
@@ -299,10 +285,8 @@
                 </form>
 
             </div>
-
         </section>
 
-        <!-- Opening Hours Section -->
         <section id="hours" class="hours-section">
             <h2>Opening Hours</h2>
 
@@ -312,7 +296,6 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
 
         <h2>The Golden Spoon</h2>
